@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>EDIFICACIONES DE OCCIDENTE S.A.S.</title>
+
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+	<style>
+		:root {
+			--primary: #2b5b9e;
+			--secondary: #5a9bd5;
+			--text-secondary: #7f7f7f;
+			--bg-soft: #f3f4f6;
+			--white: #ffffff;
+		}
+
+		body {
+			font-family: "Inter", sans-serif;
+			background-color: var(--bg-soft);
+			color: #1f2937;
+		}
+
+		.bg-primary {
+			background-color: var(--primary);
+		}
+
+		.bg-secondary {
+			background-color: var(--secondary);
+		}
+
+		.text-brand-secondary {
+			color: var(--text-secondary);
+		}
+
+		.card-soft {
+			border-radius: 16px;
+			background: var(--white);
+			box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+
+		.card-soft:hover {
+			transform: translateY(-4px);
+			box-shadow: 0 18px 30px rgba(15, 23, 42, 0.14);
+		}
+
+		.sidebar-item {
+			transition: all 0.2s ease;
+			border-left: 4px solid transparent;
+		}
+
+		.sidebar-item:hover {
+			background: rgba(90, 155, 213, 0.2);
+			transform: translateX(3px);
+		}
+
+		.sidebar-item.active {
+			background: rgba(90, 155, 213, 0.3);
+			border-left-color: #5a9bd5;
+			color: #ffffff;
+		}
+
+		.fade-in {
+			animation: fadeIn 0.3s ease;
+		}
+
+		.chart-canvas {
+			display: block;
+			width: 100%;
+			height: 260px;
+		}
+
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(6px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+	</style>
+</head>
+<body>
+	<section id="view-login" class="min-h-screen relative overflow-hidden flex items-center justify-center p-6">
+		<div class="absolute inset-0 bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200"></div>
+		<div class="absolute -top-20 -left-16 w-72 h-72 rounded-full bg-blue-200/60 blur-3xl"></div>
+		<div class="absolute -bottom-20 -right-10 w-80 h-80 rounded-full bg-slate-300/60 blur-3xl"></div>
+
+		<div class="relative z-10 w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 md:p-10">
+			<div class="text-center mb-8" >
+				<img 
+          			style="width: 180px; height: 90px;"
+					src="./LOGO.PNG.jpeg"
+					alt="Logo Edificaciones de Occidente"
+					class="mx-auto rounded-lg border border-slate-200"
+				/>
+				<h1 class="mt-6 text-2xl font-extrabold text-slate-800">Bienvenido</h1>
+				<p class="mt-2 text-sm text-slate-500">Accede a la plataforma corporativa</p>
+			</div>
+
+			<form id="login-form" class="space-y-5">
+				<div>
+					<label for="email" class="block text-sm font-semibold text-slate-700 mb-2">Correo Electrónico</label>
+					<div class="relative">
+						<i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+						<input
+							id="email"
+							type="email"
+							required
+							placeholder="usuario@empresa.com"
+							class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-300 focus:border-blue-400 outline-none transition"
+						/>
+					</div>
+				</div>
+
+				<div>
+					<label for="password" class="block text-sm font-semibold text-slate-700 mb-2">Contraseña</label>
+					<div class="relative">
+						<i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+						<input
+							id="password"
+							type="password"
+							required
+							placeholder="********"
+							class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-300 focus:border-blue-400 outline-none transition"
+						/>
+					</div>
+				</div>
+
+				<button
+					type="submit"
+					class="w-full bg-primary text-white py-3 rounded-xl text-base font-semibold shadow-lg hover:opacity-95 hover:shadow-xl transition"
+				>
+					Ingresar
+				</button>
+			</form>
+		</div>
+	</section>
+
+	<section id="view-app" class="hidden min-h-screen bg-[#F3F4F6]">
+		<div class="flex min-h-screen">
+			<aside class="w-72 bg-slate-800 text-slate-200 p-5 flex flex-col">
+				<div class="mb-8 pb-5 border-b border-slate-700">
+					<img
+						style="width: 180px; height: 90px;"
+						src="./LOGO.PNG.jpeg"
+						alt="Logo Edificaciones de Occidente"
+						class="w-20 h-20 object-contain rounded-lg bg-white p-1 border border-slate-200"
+					/>
+					<h2 class="text-lg font-bold text-white mt-3">EDIFICACIONES</h2>
+					<p class="text-xs text-slate-300">DE OCCIDENTE S.A.S.</p>
+				</div>
+
+				<nav class="space-y-2">
+					<button class="sidebar-item active w-full text-left px-4 py-3 rounded-lg" data-page="dashboard">
+						<i class="fa-solid fa-house mr-3"></i>Inicio
+					</button>
+					<button class="sidebar-item w-full text-left px-4 py-3 rounded-lg" data-page="empleados">
+						<i class="fa-solid fa-id-card mr-3"></i>Empleados
+					</button>
+					<button class="sidebar-item w-full text-left px-4 py-3 rounded-lg" data-page="examenes">
+						<i class="fa-solid fa-stethoscope mr-3"></i>Exámenes Ocupacionales
+					</button>
+					<button class="sidebar-item w-full text-left px-4 py-3 rounded-lg" data-page="dotacion">
+						<i class="fa-solid fa-shirt mr-3"></i>Dotación
+					</button>
+					<button class="sidebar-item w-full text-left px-4 py-3 rounded-lg" data-page="trabajo-casa">
+						<i class="fa-solid fa-house-laptop mr-3"></i>Trabajo en Casa
+					</button>
+					<button class="sidebar-item w-full text-left px-4 py-3 rounded-lg" data-page="usuarios">
+						<i class="fa-solid fa-user-shield mr-3"></i>Usuarios
+					</button>
+				</nav>
+
+				<div class="mt-auto text-xs text-slate-400 border-t border-slate-700 pt-4">
+					Prototipo Front-End de alta fidelidad
+				</div>
+			</aside>
+
+			<div class="flex-1 flex flex-col">
+				<header class="bg-white shadow-sm border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+					<h1 id="top-title" class="text-xl font-bold text-slate-800">Inicio</h1>
+
+					<div class="flex items-center gap-4">
+						<div class="text-right">
+							<p class="text-sm font-semibold text-slate-700">Arq. Daniela Gómez</p>
+							<p class="text-xs text-slate-500">Administrador</p>
+						</div>
+						<img
+							src="https://i.pravatar.cc/100?img=5"
+							alt="Foto de perfil"
+							class="w-11 h-11 rounded-full border-2 border-blue-200"
+						/>
+						<button
+							id="btn-logout"
+							class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition"
+						>
+							Cerrar sesión
+						</button>
+					</div>
+				</header>
+
+				<main class="p-6 md:p-8">
+					<section id="page-dashboard" class="page-section fade-in space-y-6">
+						<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+							<article class="card-soft p-5">
+								<div class="flex items-center justify-between">
+									<p class="text-sm text-brand-secondary">Total de Empleados</p>
+									<i class="fa-solid fa-users text-[#2B5B9E]"></i>
+								</div>
+								<p class="mt-3 text-3xl font-extrabold text-slate-800">120</p>
+							</article>
+							<article class="card-soft p-5">
+								<div class="flex items-center justify-between">
+									<p class="text-sm text-brand-secondary">Dotaciones Suministradas</p>
+									<i class="fa-solid fa-helmet-safety text-[#2B5B9E]"></i>
+								</div>
+								<p class="mt-3 text-3xl font-extrabold text-slate-800">75</p>
+							</article>
+							<article class="card-soft p-5">
+								<div class="flex items-center justify-between">
+									<p class="text-sm text-brand-secondary">Exámenes Vencidos</p>
+									<i class="fa-solid fa-file-circle-xmark text-[#2B5B9E]"></i>
+								</div>
+								<p class="mt-3 text-3xl font-extrabold text-slate-800">18</p>
+							</article>
+							<article class="card-soft p-5">
+								<div class="flex items-center justify-between">
+									<p class="text-sm text-brand-secondary">Trabajo en Casa (sin autorizar)</p>
+									<i class="fa-solid fa-house-circle-xmark text-[#2B5B9E]"></i>
+								</div>
+								<p class="mt-3 text-3xl font-extrabold text-slate-800">10</p>
+							</article>
+						</div>
+
+						<section class="space-y-6 max-w-6xl mx-auto">
+							<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+								<article class="card-soft p-5 md:p-6">
+									<div class="flex items-center justify-between mb-4">
+										<h2 class="text-lg font-bold text-slate-800">Evolución de KPIs Clave</h2>
+										<span class="text-sm text-slate-500">Últimos 6 meses</span>
+									</div>
+									<canvas id="home-kpi-line-chart" class="chart-canvas" aria-label="Gráfico de línea de indicadores" role="img"></canvas>
+									<div class="grid grid-cols-2 gap-2 text-xs text-slate-500 mt-3">
+										<p><i class="fa-solid fa-users mr-1 text-[#2B5B9E]"></i>Empleados</p>
+										<p><i class="fa-solid fa-helmet-safety mr-1 text-[#2B5B9E]"></i>Dotaciones</p>
+										<p><i class="fa-solid fa-file-circle-xmark mr-1 text-[#2B5B9E]"></i>Exámenes vencidos</p>
+										<p><i class="fa-solid fa-house-circle-xmark mr-1 text-[#2B5B9E]"></i>TC sin autorizar</p>
+									</div>
+								</article>
+
+								<article class="card-soft p-6 flex flex-col items-center justify-center text-center">
+									<h2 class="text-lg font-bold text-slate-800">Índice de Cumplimiento Operativo</h2>
+									<div class="mt-4 w-40 h-40 rounded-full flex items-center justify-center" style="background: conic-gradient(#2B5B9E 0 82%, #dbeafe 82% 100%);">
+										<div class="w-28 h-28 bg-white rounded-full flex flex-col items-center justify-center">
+											<p class="text-3xl font-extrabold text-[#2B5B9E]">82%</p>
+											<p class="text-[11px] text-slate-500">Cumplimiento</p>
+										</div>
+									</div>
+									<div class="mt-5 grid grid-cols-2 gap-4 w-full text-sm">
+										<div class="rounded-xl bg-slate-50 p-3 border border-slate-200 text-left">
+											<p class="text-slate-500">Cierres a tiempo</p>
+											<p class="font-bold text-slate-800">31 / 38</p>
+										</div>
+										<div class="rounded-xl bg-slate-50 p-3 border border-slate-200 text-left">
+											<p class="text-slate-500">Alertas críticas</p>
+											<p class="font-bold text-slate-800">4 activas</p>
+										</div>
+									</div>
+								</article>
+							</div>
+
+							<div class="card-soft p-5 md:p-6">
+								<h2 class="text-lg font-bold text-slate-800">Búsqueda Rápida de Módulos</h2>
+								<p class="text-sm text-slate-500 mt-1">Selecciona un módulo y navega en un clic.</p>
+								<div class="mt-4 flex flex-col sm:flex-row gap-3 sm:items-center">
+									<div class="relative flex-1">
+										<i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+										<select id="quick-module-select" class="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-300">
+											<option value="">Selecciona un módulo...</option>
+											<option value="dashboard">Inicio</option>
+											<option value="empleados">Empleados</option>
+											<option value="examenes">Exámenes Ocupacionales</option>
+											<option value="dotacion">Dotación</option>
+											<option value="trabajo-casa">Trabajo en Casa</option>
+											<option value="usuarios">Usuarios</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</section>
+					</section>
+
+					<section id="page-empleados" class="page-section hidden fade-in space-y-6">
+						<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+							<h2 class="text-2xl font-bold text-slate-800">Módulo de Empleados</h2>
+							<p class="text-sm text-slate-500">Gestión de hojas de vida y datos laborales</p>
+						</div>
+
+						<div id="employees-list-view" class="space-y-5">
+							<div class="card-soft overflow-x-auto">
+								<table class="w-full min-w-[1050px] text-sm" id="employees-table">
+									<thead class="bg-slate-100 text-slate-600 uppercase tracking-wide text-xs">
+										<tr>
+											<th class="text-left px-4 py-3">Número de identificación</th>
+											<th class="text-left px-4 py-3">Nombre completo</th>
+											<th class="text-left px-4 py-3">Fecha cumpleaños</th>
+											<th class="text-left px-4 py-3">Estado</th>
+											<th class="text-left px-4 py-3">Ciudad</th>
+											<th class="text-left px-4 py-3">Última actualización</th>
+											<th class="text-left px-4 py-3">Acciones</th>
+										</tr>
+									</thead>
+									<tbody id="employees-table-body" class="divide-y divide-slate-200">
+										<tr class="hover:bg-slate-50 transition" data-status="activo" data-city="cali">
+											<td class="px-4 py-3 font-semibold">1028475612</td>
+											<td class="px-4 py-3">Ana María Torres</td>
+											<td class="px-4 py-3">1994-06-11</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Activo</span></td>
+											<td class="px-4 py-3">Cali</td>
+											<td class="px-4 py-3">2026-04-16</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 employee-edit-btn" aria-label="Editar empleado"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 employee-delete-btn" data-employee-name="Ana María Torres" data-employee-id="1028475612" aria-label="Eliminar empleado"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="inactivo" data-city="yumbo">
+											<td class="px-4 py-3 font-semibold">1143958471</td>
+											<td class="px-4 py-3">Carlos Estupiñán</td>
+											<td class="px-4 py-3">1988-09-02</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 font-semibold">Inactivo</span></td>
+											<td class="px-4 py-3">Yumbo</td>
+											<td class="px-4 py-3">2026-04-12</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 employee-edit-btn" aria-label="Editar empleado"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 employee-delete-btn" data-employee-name="Carlos Estupiñán" data-employee-id="1143958471" aria-label="Eliminar empleado"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="activo" data-city="jamundi">
+											<td class="px-4 py-3 font-semibold">985214776</td>
+											<td class="px-4 py-3">Valentina Pérez</td>
+											<td class="px-4 py-3">1997-01-28</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Activo</span></td>
+											<td class="px-4 py-3">Jamundí</td>
+											<td class="px-4 py-3">2026-04-15</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 employee-edit-btn" aria-label="Editar empleado"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 employee-delete-btn" data-employee-name="Valentina Pérez" data-employee-id="985214776" aria-label="Eliminar empleado"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="activo" data-city="palmira">
+											<td class="px-4 py-3 font-semibold">1098654122</td>
+											<td class="px-4 py-3">Jhonatan Ruiz</td>
+											<td class="px-4 py-3">1991-04-19</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Activo</span></td>
+											<td class="px-4 py-3">Palmira</td>
+											<td class="px-4 py-3">2026-04-13</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 employee-edit-btn" aria-label="Editar empleado"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 employee-delete-btn" data-employee-name="Jhonatan Ruiz" data-employee-id="1098654122" aria-label="Eliminar empleado"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="inactivo" data-city="cali">
+											<td class="px-4 py-3 font-semibold">1007789001</td>
+											<td class="px-4 py-3">Laura Betancourt</td>
+											<td class="px-4 py-3">1993-12-03</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 font-semibold">Inactivo</span></td>
+											<td class="px-4 py-3">Cali</td>
+											<td class="px-4 py-3">2026-04-10</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 employee-edit-btn" aria-label="Editar empleado"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 employee-delete-btn" data-employee-name="Laura Betancourt" data-employee-id="1007789001" aria-label="Eliminar empleado"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+
+							<div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Nuevo Registro</h3>
+									<p class="text-sm text-slate-500 mt-1">Abre el formulario para registrar un nuevo empleado.</p>
+									<button id="btn-new-employee" class="mt-3 w-full bg-primary text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">+ Añadir nuevo registro</button>
+								</div>
+
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Exportar Lista</h3>
+									<p class="text-sm text-slate-500 mt-1">Descarga la información en formato Excel o PDF.</p>
+									<div class="mt-3 grid grid-cols-2 gap-2">
+										<button id="btn-export-excel" class="bg-emerald-600 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Excel</button>
+										<button id="btn-export-pdf" class="bg-red-600 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">PDF</button>
+									</div>
+								</div>
+
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Búsqueda Rápida</h3>
+									<p class="text-sm text-slate-500 mt-1">Busca datos iguales dentro de la tabla.</p>
+									<input id="employees-quick-search" type="text" placeholder="Ej: Ana, 1028, Cali" class="mt-3 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<button id="btn-toggle-advanced-search" class="mt-2 w-full bg-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-300 transition">Búsqueda avanzada</button>
+								</div>
+							</div>
+
+							<div id="employees-advanced-search" class="hidden card-soft p-4">
+								<h3 class="font-semibold text-slate-800">Filtros de búsqueda avanzada</h3>
+								<div class="mt-3 grid grid-cols-1 md:grid-cols-4 gap-3">
+									<select id="employees-filter-status" class="rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Estado (Todos)</option>
+										<option value="activo">Activo</option>
+										<option value="inactivo">Inactivo</option>
+									</select>
+									<select id="employees-filter-city" class="rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Ciudad (Todas)</option>
+										<option value="cali">Cali</option>
+										<option value="yumbo">Yumbo</option>
+										<option value="jamundi">Jamundí</option>
+										<option value="palmira">Palmira</option>
+									</select>
+									<button id="btn-apply-advanced-search" class="bg-primary text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Aplicar</button>
+									<button id="btn-clear-advanced-search" class="bg-slate-500 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Limpiar</button>
+								</div>
+							</div>
+						</div>
+
+						<div id="employees-form-view" class="hidden card-soft p-5 md:p-6 space-y-6">
+							<h3 class="text-xl font-bold text-slate-800">Formulario de registro: nuevo empleado</h3>
+							<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+								<section class="space-y-4">
+									<h4 class="font-semibold text-slate-700">Datos personales</h4>
+									<input id="employee-identification" type="text" placeholder="Identificación" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="employee-fullname" type="text" placeholder="Nombres y apellidos" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="employee-birthdate" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<select id="employee-gender" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Género</option>
+										<option>Femenino</option>
+										<option>Masculino</option>
+										<option>Otro</option>
+									</select>
+								</section>
+
+								<section class="space-y-4">
+									<h4 class="font-semibold text-slate-700">Datos laborales</h4>
+									<select id="employee-area" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Área</option>
+										<option>Administrativa</option>
+										<option>Operaciones</option>
+										<option>Seguridad y Salud en el Trabajo</option>
+										<option>Ingeniería</option>
+									</select>
+									<select id="employee-position" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Cargo</option>
+										<option>Auxiliar</option>
+										<option>Analista</option>
+										<option>Supervisor</option>
+										<option>Coordinador</option>
+									</select>
+									<input id="employee-city" type="text" placeholder="Ciudad" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="employee-entry-date" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="employee-update-date" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+								</section>
+							</div>
+
+							<div class="flex flex-col sm:flex-row sm:justify-end gap-3">
+								<button id="btn-cancel-employee-form" class="bg-slate-500 text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Cancelar</button>
+								<button id="btn-save-employee-form" class="bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Guardar</button>
+							</div>
+						</div>
+					</section>
+
+					<section id="page-examenes" class="page-section hidden fade-in space-y-6">
+						<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+							<h2 class="text-2xl font-bold text-slate-800">Módulo de Exámenes Ocupacionales</h2>
+							<p class="text-sm text-slate-500">Gestión y seguimiento de exámenes médicos laborales</p>
+						</div>
+
+						<div id="exams-list-view" class="space-y-5">
+							<div class="card-soft overflow-x-auto">
+								<table class="w-full min-w-[1100px] text-sm" id="exams-table">
+									<thead class="bg-slate-100 text-slate-600 uppercase tracking-wide text-xs">
+										<tr>
+											<th class="text-left px-4 py-3">N identificación</th>
+											<th class="text-left px-4 py-3">Nombre completo</th>
+											<th class="text-left px-4 py-3">Fecha realización</th>
+											<th class="text-left px-4 py-3">Estado</th>
+											<th class="text-left px-4 py-3">Tipo</th>
+											<th class="text-left px-4 py-3">Fecha de registro</th>
+											<th class="text-left px-4 py-3">Acciones</th>
+										</tr>
+									</thead>
+									<tbody id="exams-table-body" class="divide-y divide-slate-200">
+										<tr class="hover:bg-slate-50 transition" data-status="completado" data-type="ingreso">
+											<td class="px-4 py-3 font-semibold">1028475612</td>
+											<td class="px-4 py-3">Ana María Torres</td>
+											<td class="px-4 py-3">2026-03-10</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Completado</span></td>
+											<td class="px-4 py-3">Ingreso</td>
+											<td class="px-4 py-3">2026-03-10</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 exam-edit-btn" aria-label="Editar examen"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 exam-delete-btn" data-exam-name="Ana María Torres" data-exam-id="1028475612" aria-label="Eliminar examen"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="pendiente" data-type="periodico">
+											<td class="px-4 py-3 font-semibold">1143958471</td>
+											<td class="px-4 py-3">Carlos Estupiñán</td>
+											<td class="px-4 py-3">2026-04-14</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-amber-100 text-amber-700 font-semibold">Pendiente</span></td>
+											<td class="px-4 py-3">Periódico</td>
+											<td class="px-4 py-3">2026-04-14</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 exam-edit-btn" aria-label="Editar examen"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 exam-delete-btn" data-exam-name="Carlos Estupiñán" data-exam-id="1143958471" aria-label="Eliminar examen"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="en-proceso" data-type="periodico">
+											<td class="px-4 py-3 font-semibold">985214776</td>
+											<td class="px-4 py-3">Valentina Pérez</td>
+											<td class="px-4 py-3">2026-04-01</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-semibold">En proceso</span></td>
+											<td class="px-4 py-3">Periódico</td>
+											<td class="px-4 py-3">2026-04-01</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 exam-edit-btn" aria-label="Editar examen"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 exam-delete-btn" data-exam-name="Valentina Pérez" data-exam-id="985214776" aria-label="Eliminar examen"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="vencido" data-type="egreso">
+											<td class="px-4 py-3 font-semibold">1098654122</td>
+											<td class="px-4 py-3">Jhonatan Ruiz</td>
+											<td class="px-4 py-3">2025-11-20</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-red-100 text-red-700 font-semibold">Vencido</span></td>
+											<td class="px-4 py-3">Egreso</td>
+											<td class="px-4 py-3">2025-11-20</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 exam-edit-btn" aria-label="Editar examen"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 exam-delete-btn" data-exam-name="Jhonatan Ruiz" data-exam-id="1098654122" aria-label="Eliminar examen"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="completado" data-type="ingreso">
+											<td class="px-4 py-3 font-semibold">1007789001</td>
+											<td class="px-4 py-3">Laura Betancourt</td>
+											<td class="px-4 py-3">2026-02-17</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Completado</span></td>
+											<td class="px-4 py-3">Ingreso</td>
+											<td class="px-4 py-3">2026-02-17</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 exam-edit-btn" aria-label="Editar examen"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 exam-delete-btn" data-exam-name="Laura Betancourt" data-exam-id="1007789001" aria-label="Eliminar examen"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+
+							<div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Nuevo Registro</h3>
+									<p class="text-sm text-slate-500 mt-1">Abre el formulario para registrar un nuevo examen.</p>
+									<button id="btn-new-exam" class="mt-3 w-full bg-primary text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">+ Añadir nuevo registro</button>
+								</div>
+
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Exportar Lista</h3>
+									<p class="text-sm text-slate-500 mt-1">Descarga la información en formato Excel o PDF.</p>
+									<div class="mt-3 grid grid-cols-2 gap-2">
+										<button id="btn-export-exams-excel" class="bg-emerald-600 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Excel</button>
+										<button id="btn-export-exams-pdf" class="bg-red-600 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">PDF</button>
+									</div>
+								</div>
+
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Búsqueda Rápida</h3>
+									<p class="text-sm text-slate-500 mt-1">Busca datos iguales dentro de la tabla.</p>
+									<input id="exams-quick-search" type="text" placeholder="Ej: Carlos, 1143, Periódico" class="mt-3 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<button id="btn-toggle-exams-advanced-search" class="mt-2 w-full bg-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-300 transition">Búsqueda avanzada</button>
+								</div>
+							</div>
+
+							<div id="exams-advanced-search" class="hidden card-soft p-4">
+								<h3 class="font-semibold text-slate-800">Filtros de búsqueda avanzada</h3>
+								<div class="mt-3 grid grid-cols-1 md:grid-cols-4 gap-3">
+									<select id="exams-filter-status" class="rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Estado (Todos)</option>
+										<option value="completado">Completado</option>
+										<option value="pendiente">Pendiente</option>
+										<option value="en-proceso">En proceso</option>
+										<option value="vencido">Vencido</option>
+									</select>
+									<select id="exams-filter-type" class="rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Tipo (Todos)</option>
+										<option value="ingreso">Ingreso</option>
+										<option value="periodico">Periódico</option>
+										<option value="egreso">Egreso</option>
+									</select>
+									<button id="btn-apply-exams-advanced-search" class="bg-primary text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Aplicar</button>
+									<button id="btn-clear-exams-advanced-search" class="bg-slate-500 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Limpiar</button>
+								</div>
+							</div>
+						</div>
+
+						<div id="exams-form-view" class="hidden card-soft p-5 md:p-6 space-y-6">
+							<h3 class="text-xl font-bold text-slate-800">Formulario de registro: nuevo examen</h3>
+							<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+								<section class="space-y-4 xl:col-span-2 grid grid-cols-1 xl:grid-cols-2 gap-4">
+									<input id="exam-identification" type="text" placeholder="N identificación" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="exam-fullname" type="text" placeholder="Nombre completo" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="exam-realization-date" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<select id="exam-type" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Tipo</option>
+										<option>Ingreso</option>
+										<option>Periódico</option>
+										<option>Egreso</option>
+									</select>
+									<input id="exam-company" type="text" placeholder="Empresa" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="exam-professional" type="text" placeholder="Profesional encargado" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<textarea id="exam-recommendations" placeholder="Recomendaciones" rows="4" class="xl:col-span-2 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200"></textarea>
+								</section>
+							</div>
+
+							<div class="flex flex-col sm:flex-row sm:justify-end gap-3">
+								<button id="btn-cancel-exam-form" class="bg-slate-500 text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Cancelar</button>
+								<button id="btn-save-exam-form" class="bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Guardar</button>
+							</div>
+						</div>
+					</section>
+
+					<section id="page-dotacion" class="page-section hidden fade-in space-y-6">
+						<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+							<h2 class="text-2xl font-bold text-slate-800">Módulo de Dotación</h2>
+							<p class="text-sm text-slate-500">Control de entregas de prendas y tallas</p>
+						</div>
+
+						<div id="dotacion-list-view" class="space-y-5">
+							<div class="card-soft overflow-x-auto">
+								<table class="w-full min-w-[1020px] text-sm" id="dotacion-table">
+									<thead class="bg-slate-100 text-slate-600 uppercase tracking-wide text-xs">
+										<tr>
+											<th class="text-left px-4 py-3">Número de identificación</th>
+											<th class="text-left px-4 py-3">Nombre completo</th>
+											<th class="text-left px-4 py-3">Fecha entrega</th>
+											<th class="text-left px-4 py-3">Prenda</th>
+											<th class="text-left px-4 py-3">Talla</th>
+											<th class="text-left px-4 py-3">Observaciones</th>
+											<th class="text-left px-4 py-3">Acciones</th>
+										</tr>
+									</thead>
+									<tbody id="dotacion-table-body" class="divide-y divide-slate-200">
+										<tr class="hover:bg-slate-50 transition" data-prenda="casco" data-talla="m">
+											<td class="px-4 py-3 font-semibold">1028475612</td>
+											<td class="px-4 py-3">Ana María Torres</td>
+											<td class="px-4 py-3">2026-04-02</td>
+											<td class="px-4 py-3">Casco</td>
+											<td class="px-4 py-3">M</td>
+											<td class="px-4 py-3">Entrega completa sin novedades.</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 dotacion-edit-btn" aria-label="Editar dotación"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 dotacion-delete-btn" data-dotacion-name="Ana María Torres" data-dotacion-id="1028475612" aria-label="Eliminar dotación"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-prenda="botas" data-talla="42">
+											<td class="px-4 py-3 font-semibold">1143958471</td>
+											<td class="px-4 py-3">Carlos Estupiñán</td>
+											<td class="px-4 py-3">2026-04-08</td>
+											<td class="px-4 py-3">Botas</td>
+											<td class="px-4 py-3">42</td>
+											<td class="px-4 py-3">Pendiente cambio por ajuste de planta.</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 dotacion-edit-btn" aria-label="Editar dotación"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 dotacion-delete-btn" data-dotacion-name="Carlos Estupiñán" data-dotacion-id="1143958471" aria-label="Eliminar dotación"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-prenda="chaleco" data-talla="l">
+											<td class="px-4 py-3 font-semibold">985214776</td>
+											<td class="px-4 py-3">Valentina Pérez</td>
+											<td class="px-4 py-3">2026-04-10</td>
+											<td class="px-4 py-3">Chaleco</td>
+											<td class="px-4 py-3">L</td>
+											<td class="px-4 py-3">Solicita segunda prenda para rotación.</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 dotacion-edit-btn" aria-label="Editar dotación"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 dotacion-delete-btn" data-dotacion-name="Valentina Pérez" data-dotacion-id="985214776" aria-label="Eliminar dotación"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-prenda="guantes" data-talla="s">
+											<td class="px-4 py-3 font-semibold">1098654122</td>
+											<td class="px-4 py-3">Jhonatan Ruiz</td>
+											<td class="px-4 py-3">2026-04-12</td>
+											<td class="px-4 py-3">Guantes</td>
+											<td class="px-4 py-3">S</td>
+											<td class="px-4 py-3">Entrega parcial por faltante de proveedor.</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 dotacion-edit-btn" aria-label="Editar dotación"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 dotacion-delete-btn" data-dotacion-name="Jhonatan Ruiz" data-dotacion-id="1098654122" aria-label="Eliminar dotación"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-prenda="overol" data-talla="xl">
+											<td class="px-4 py-3 font-semibold">1007789001</td>
+											<td class="px-4 py-3">Laura Betancourt</td>
+											<td class="px-4 py-3">2026-04-15</td>
+											<td class="px-4 py-3">Overol</td>
+											<td class="px-4 py-3">XL</td>
+											<td class="px-4 py-3">Pendiente firma de recibido.</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 dotacion-edit-btn" aria-label="Editar dotación"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 dotacion-delete-btn" data-dotacion-name="Laura Betancourt" data-dotacion-id="1007789001" aria-label="Eliminar dotación"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+
+							<div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Nuevo Registro</h3>
+									<p class="text-sm text-slate-500 mt-1">Abre el formulario para registrar una nueva dotación.</p>
+									<button id="btn-new-dotacion" class="mt-3 w-full bg-primary text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">+ Añadir nuevo registro</button>
+								</div>
+
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Exportar Lista</h3>
+									<p class="text-sm text-slate-500 mt-1">Descarga la información en formato Excel o PDF.</p>
+									<div class="mt-3 grid grid-cols-2 gap-2">
+										<button id="btn-export-dotacion-excel" class="bg-emerald-600 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Excel</button>
+										<button id="btn-export-dotacion-pdf" class="bg-red-600 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">PDF</button>
+									</div>
+								</div>
+
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Búsqueda Rápida</h3>
+									<p class="text-sm text-slate-500 mt-1">Busca datos iguales dentro de la tabla.</p>
+									<input id="dotacion-quick-search" type="text" placeholder="Ej: Casco, 1028, Ana" class="mt-3 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<button id="btn-toggle-dotacion-advanced-search" class="mt-2 w-full bg-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-300 transition">Búsqueda avanzada</button>
+								</div>
+							</div>
+
+							<div id="dotacion-advanced-search" class="hidden card-soft p-4">
+								<h3 class="font-semibold text-slate-800">Filtros de búsqueda avanzada</h3>
+								<div class="mt-3 grid grid-cols-1 md:grid-cols-4 gap-3">
+									<select id="dotacion-filter-prenda" class="rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Prenda (Todas)</option>
+										<option value="casco">Casco</option>
+										<option value="botas">Botas</option>
+										<option value="chaleco">Chaleco</option>
+										<option value="guantes">Guantes</option>
+										<option value="overol">Overol</option>
+									</select>
+									<select id="dotacion-filter-talla" class="rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Talla (Todas)</option>
+										<option value="s">S</option>
+										<option value="m">M</option>
+										<option value="l">L</option>
+										<option value="xl">XL</option>
+										<option value="42">42</option>
+									</select>
+									<button id="btn-apply-dotacion-advanced-search" class="bg-primary text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Aplicar</button>
+									<button id="btn-clear-dotacion-advanced-search" class="bg-slate-500 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Limpiar</button>
+								</div>
+							</div>
+						</div>
+
+						<div id="dotacion-form-view" class="hidden card-soft p-5 md:p-6 space-y-6">
+							<h3 class="text-xl font-bold text-slate-800">Formulario de registro: nueva dotación</h3>
+							<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+								<section class="space-y-4 xl:col-span-2 grid grid-cols-1 xl:grid-cols-2 gap-4">
+									<input id="dotacion-identification" type="text" placeholder="Número de identificación" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="dotacion-fullname" type="text" placeholder="Nombre completo" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="dotacion-delivery-date" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<select id="dotacion-garment" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Prenda</option>
+										<option>Casco</option>
+										<option>Botas</option>
+										<option>Chaleco</option>
+										<option>Guantes</option>
+										<option>Overol</option>
+									</select>
+									<select id="dotacion-size" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Talla</option>
+										<option>S</option>
+										<option>M</option>
+										<option>L</option>
+										<option>XL</option>
+										<option>42</option>
+									</select>
+									<textarea id="dotacion-observations" placeholder="Observaciones" rows="4" class="xl:col-span-2 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200"></textarea>
+								</section>
+							</div>
+
+							<div class="flex flex-col sm:flex-row sm:justify-end gap-3">
+								<button id="btn-cancel-dotacion-form" class="bg-slate-500 text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Cancelar</button>
+								<button id="btn-save-dotacion-form" class="bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Guardar</button>
+							</div>
+						</div>
+					</section>
+
+					<section id="page-trabajo-casa" class="page-section hidden fade-in space-y-6">
+						<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+							<h2 class="text-2xl font-bold text-slate-800">Módulo de Trabajo en Casa</h2>
+							<p class="text-sm text-slate-500">Gestión de solicitudes de trabajo remoto</p>
+						</div>
+
+						<div id="workhome-list-view" class="space-y-5">
+							<div class="card-soft overflow-x-auto">
+								<table class="w-full min-w-[1020px] text-sm" id="workhome-table">
+									<thead class="bg-slate-100 text-slate-600 uppercase tracking-wide text-xs">
+										<tr>
+											<th class="text-left px-4 py-3">Número de identificación</th>
+											<th class="text-left px-4 py-3">Nombre completo</th>
+											<th class="text-left px-4 py-3">Fecha de solicitud</th>
+											<th class="text-left px-4 py-3">Motivo</th>
+											<th class="text-left px-4 py-3">Estado</th>
+											<th class="text-left px-4 py-3">Fecha de registro</th>
+											<th class="text-left px-4 py-3">Acciones</th>
+										</tr>
+									</thead>
+									<tbody id="workhome-table-body" class="divide-y divide-slate-200">
+										<tr class="hover:bg-slate-50 transition" data-motivo="salud" data-estado="aprobado">
+											<td class="px-4 py-3 font-semibold">1028475612</td>
+											<td class="px-4 py-3">Ana María Torres</td>
+											<td class="px-4 py-3">2026-04-09</td>
+											<td class="px-4 py-3">Salud</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Aprobado</span></td>
+											<td class="px-4 py-3">2026-04-09</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 workhome-edit-btn" aria-label="Editar solicitud"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 workhome-delete-btn" data-workhome-name="Ana María Torres" data-workhome-id="1028475612" aria-label="Eliminar solicitud"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-motivo="emergencia" data-estado="desaprobado">
+											<td class="px-4 py-3 font-semibold">1143958471</td>
+											<td class="px-4 py-3">Carlos Estupiñán</td>
+											<td class="px-4 py-3">2026-04-12</td>
+											<td class="px-4 py-3">Emergencia</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 font-semibold">Desaprobado</span></td>
+											<td class="px-4 py-3">2026-04-12</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 workhome-edit-btn" aria-label="Editar solicitud"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 workhome-delete-btn" data-workhome-name="Carlos Estupiñán" data-workhome-id="1143958471" aria-label="Eliminar solicitud"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-motivo="salud" data-estado="vencido">
+											<td class="px-4 py-3 font-semibold">985214776</td>
+											<td class="px-4 py-3">Valentina Pérez</td>
+											<td class="px-4 py-3">2026-03-02</td>
+											<td class="px-4 py-3">Salud</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-red-100 text-red-700 font-semibold">Vencido</span></td>
+											<td class="px-4 py-3">2026-03-02</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 workhome-edit-btn" aria-label="Editar solicitud"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 workhome-delete-btn" data-workhome-name="Valentina Pérez" data-workhome-id="985214776" aria-label="Eliminar solicitud"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-motivo="emergencia" data-estado="aprobado">
+											<td class="px-4 py-3 font-semibold">1098654122</td>
+											<td class="px-4 py-3">Jhonatan Ruiz</td>
+											<td class="px-4 py-3">2026-04-11</td>
+											<td class="px-4 py-3">Emergencia</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Aprobado</span></td>
+											<td class="px-4 py-3">2026-04-11</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 workhome-edit-btn" aria-label="Editar solicitud"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 workhome-delete-btn" data-workhome-name="Jhonatan Ruiz" data-workhome-id="1098654122" aria-label="Eliminar solicitud"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-motivo="salud" data-estado="desaprobado">
+											<td class="px-4 py-3 font-semibold">1007789001</td>
+											<td class="px-4 py-3">Laura Betancourt</td>
+											<td class="px-4 py-3">2026-04-05</td>
+											<td class="px-4 py-3">Salud</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 font-semibold">Desaprobado</span></td>
+											<td class="px-4 py-3">2026-04-05</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 workhome-edit-btn" aria-label="Editar solicitud"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 workhome-delete-btn" data-workhome-name="Laura Betancourt" data-workhome-id="1007789001" aria-label="Eliminar solicitud"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+
+							<div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Nuevo Registro</h3>
+									<p class="text-sm text-slate-500 mt-1">Abre el formulario para registrar una solicitud.</p>
+									<button id="btn-new-workhome" class="mt-3 w-full bg-primary text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">+ Añadir nuevo registro</button>
+								</div>
+
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Exportar Lista</h3>
+									<p class="text-sm text-slate-500 mt-1">Descarga la información en formato Excel o PDF.</p>
+									<div class="mt-3 grid grid-cols-2 gap-2">
+										<button id="btn-export-workhome-excel" class="bg-emerald-600 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Excel</button>
+										<button id="btn-export-workhome-pdf" class="bg-red-600 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">PDF</button>
+									</div>
+								</div>
+
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Búsqueda Rápida</h3>
+									<p class="text-sm text-slate-500 mt-1">Busca datos iguales dentro de la tabla.</p>
+									<input id="workhome-quick-search" type="text" placeholder="Ej: Salud, Ana, Aprobado" class="mt-3 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<button id="btn-toggle-workhome-advanced-search" class="mt-2 w-full bg-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-300 transition">Búsqueda avanzada</button>
+								</div>
+							</div>
+
+							<div id="workhome-advanced-search" class="hidden card-soft p-4">
+								<h3 class="font-semibold text-slate-800">Filtros de búsqueda avanzada</h3>
+								<div class="mt-3 grid grid-cols-1 md:grid-cols-4 gap-3">
+									<select id="workhome-filter-motivo" class="rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Motivo (Todos)</option>
+										<option value="salud">Salud</option>
+										<option value="emergencia">Emergencia</option>
+									</select>
+									<select id="workhome-filter-estado" class="rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Estado (Todos)</option>
+										<option value="aprobado">Aprobado</option>
+										<option value="desaprobado">Desaprobado</option>
+										<option value="vencido">Vencido</option>
+									</select>
+									<button id="btn-apply-workhome-advanced-search" class="bg-primary text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Aplicar</button>
+									<button id="btn-clear-workhome-advanced-search" class="bg-slate-500 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Limpiar</button>
+								</div>
+							</div>
+						</div>
+
+						<div id="workhome-form-view" class="hidden card-soft p-5 md:p-6 space-y-6">
+							<h3 class="text-xl font-bold text-slate-800">Formulario de registro: trabajo en casa</h3>
+							<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+								<section class="space-y-4 xl:col-span-2 grid grid-cols-1 xl:grid-cols-2 gap-4">
+									<input id="workhome-identification" type="text" placeholder="Número de identificación" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="workhome-fullname" type="text" placeholder="Nombre completo" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="workhome-request-date" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<select id="workhome-motivo" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Motivo</option>
+										<option>Salud</option>
+										<option>Emergencia</option>
+									</select>
+									<select id="workhome-estado" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Estado</option>
+										<option>Aprobado</option>
+										<option>Desaprobado</option>
+										<option>Vencido</option>
+									</select>
+									<input id="workhome-reg-date" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+								</section>
+							</div>
+
+							<div class="flex flex-col sm:flex-row sm:justify-end gap-3">
+								<button id="btn-cancel-workhome-form" class="bg-slate-500 text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Cancelar</button>
+								<button id="btn-save-workhome-form" class="bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Guardar</button>
+							</div>
+						</div>
+					</section>
+
+					<section id="page-usuarios" class="page-section hidden fade-in space-y-6">
+						<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+							<h2 class="text-2xl font-bold text-slate-800">Módulo de Usuarios</h2>
+							<p class="text-sm text-slate-500">Administración de usuarios del sistema</p>
+						</div>
+
+						<div id="users-list-view" class="space-y-5">
+							<div class="card-soft overflow-x-auto">
+								<table class="w-full min-w-[920px] text-sm" id="users-table">
+									<thead class="bg-slate-100 text-slate-600 uppercase tracking-wide text-xs">
+										<tr>
+											<th class="text-left px-4 py-3">Email</th>
+											<th class="text-left px-4 py-3">Nombre completo</th>
+											<th class="text-left px-4 py-3">Estado</th>
+											<th class="text-left px-4 py-3">Fecha de registro</th>
+											<th class="text-left px-4 py-3">Acciones</th>
+										</tr>
+									</thead>
+									<tbody id="users-table-body" class="divide-y divide-slate-200">
+										<tr class="hover:bg-slate-50 transition" data-status="activo">
+											<td class="px-4 py-3 font-semibold">daniela.gomez@edoccidente.com</td>
+											<td class="px-4 py-3">Daniela Gómez</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Activo</span></td>
+											<td class="px-4 py-3">2026-01-15</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 user-edit-btn" aria-label="Editar usuario"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 user-delete-btn" data-user-name="Daniela Gómez" data-user-email="daniela.gomez@edoccidente.com" aria-label="Eliminar usuario"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="activo">
+											<td class="px-4 py-3 font-semibold">andres.rivas@edoccidente.com</td>
+											<td class="px-4 py-3">Andrés Rivas</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Activo</span></td>
+											<td class="px-4 py-3">2026-02-03</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 user-edit-btn" aria-label="Editar usuario"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 user-delete-btn" data-user-name="Andrés Rivas" data-user-email="andres.rivas@edoccidente.com" aria-label="Eliminar usuario"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="inactivo">
+											<td class="px-4 py-3 font-semibold">laura.betancourt@edoccidente.com</td>
+											<td class="px-4 py-3">Laura Betancourt</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 font-semibold">Inactivo</span></td>
+											<td class="px-4 py-3">2025-11-21</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 user-edit-btn" aria-label="Editar usuario"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 user-delete-btn" data-user-name="Laura Betancourt" data-user-email="laura.betancourt@edoccidente.com" aria-label="Eliminar usuario"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="bloqueado">
+											<td class="px-4 py-3 font-semibold">carlos.estupinan@edoccidente.com</td>
+											<td class="px-4 py-3">Carlos Estupiñán</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-red-100 text-red-700 font-semibold">Bloqueado</span></td>
+											<td class="px-4 py-3">2026-03-10</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 user-edit-btn" aria-label="Editar usuario"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 user-delete-btn" data-user-name="Carlos Estupiñán" data-user-email="carlos.estupinan@edoccidente.com" aria-label="Eliminar usuario"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+										<tr class="hover:bg-slate-50 transition" data-status="activo">
+											<td class="px-4 py-3 font-semibold">camila.ruiz@edoccidente.com</td>
+											<td class="px-4 py-3">Camila Ruiz</td>
+											<td class="px-4 py-3"><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Activo</span></td>
+											<td class="px-4 py-3">2026-04-01</td>
+											<td class="px-4 py-3 space-x-3 text-slate-600">
+												<button class="hover:text-blue-600 user-edit-btn" aria-label="Editar usuario"><i class="fa-solid fa-pen"></i></button>
+												<button class="hover:text-red-600 user-delete-btn" data-user-name="Camila Ruiz" data-user-email="camila.ruiz@edoccidente.com" aria-label="Eliminar usuario"><i class="fa-solid fa-trash"></i></button>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+
+							<div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Nuevo Registro</h3>
+									<p class="text-sm text-slate-500 mt-1">Abre el formulario para registrar un usuario.</p>
+									<button id="btn-new-user" class="mt-3 w-full bg-primary text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">+ Añadir nuevo registro</button>
+								</div>
+
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Exportar Lista</h3>
+									<p class="text-sm text-slate-500 mt-1">Descarga la información en formato Excel o PDF.</p>
+									<div class="mt-3 grid grid-cols-2 gap-2">
+										<button id="btn-export-user-excel" class="bg-emerald-600 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Excel</button>
+										<button id="btn-export-user-pdf" class="bg-red-600 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">PDF</button>
+									</div>
+								</div>
+
+								<div class="card-soft p-4">
+									<h3 class="font-semibold text-slate-800">Búsqueda Rápida</h3>
+									<p class="text-sm text-slate-500 mt-1">Busca coincidencias por email, nombre o estado.</p>
+									<input id="users-quick-search" type="text" placeholder="Ej: camila, activo, @edoccidente" class="mt-3 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<button id="btn-toggle-users-advanced-search" class="mt-2 w-full bg-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-300 transition">Búsqueda avanzada</button>
+								</div>
+							</div>
+
+							<div id="users-advanced-search" class="hidden card-soft p-4">
+								<h3 class="font-semibold text-slate-800">Filtros de búsqueda avanzada</h3>
+								<div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+									<select id="users-filter-status" class="rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Estado (Todos)</option>
+										<option value="activo">Activo</option>
+										<option value="inactivo">Inactivo</option>
+										<option value="bloqueado">Bloqueado</option>
+									</select>
+									<button id="btn-apply-users-advanced-search" class="bg-primary text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Aplicar</button>
+									<button id="btn-clear-users-advanced-search" class="bg-slate-500 text-white py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Limpiar</button>
+								</div>
+							</div>
+						</div>
+
+						<div id="users-form-view" class="hidden card-soft p-5 md:p-6 space-y-6">
+							<h3 class="text-xl font-bold text-slate-800">Formulario de registro: usuario del sistema</h3>
+							<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+								<section class="space-y-4 xl:col-span-2 grid grid-cols-1 xl:grid-cols-2 gap-4">
+									<input id="user-email" type="email" placeholder="Correo electrónico" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<input id="user-fullname" type="text" placeholder="Nombre completo" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+									<select id="user-status" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200">
+										<option value="">Estado</option>
+										<option>Activo</option>
+										<option>Inactivo</option>
+										<option>Bloqueado</option>
+									</select>
+									<input id="user-reg-date" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+								</section>
+							</div>
+
+							<div class="flex flex-col sm:flex-row sm:justify-end gap-3">
+								<button id="btn-cancel-user-form" class="bg-slate-500 text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Cancelar</button>
+								<button id="btn-save-user-form" class="bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Guardar</button>
+							</div>
+						</div>
+					</section>
+
+				</main>
+			</div>
+		</div>
+	</section>
+
+	<div id="employee-delete-modal" class="hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+		<div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6">
+			<h3 class="text-xl font-bold text-slate-800">Confirmar acción</h3>
+			<p class="text-slate-600 mt-3">
+				¿Estás seguro de que desea eliminar al empleado
+				<span id="delete-employee-name" class="font-semibold text-slate-800"></span>
+				(<span id="delete-employee-id" class="font-semibold text-slate-800"></span>)?
+				Esta acción no se puede deshacer.
+			</p>
+			<div class="mt-6 flex flex-col sm:flex-row sm:justify-end gap-3">
+				<button id="btn-cancel-delete-employee" class="bg-slate-500 text-white px-4 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Cancelar</button>
+				<button id="btn-confirm-delete-employee" class="bg-red-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Eliminar</button>
+			</div>
+		</div>
+	</div>
+
+	<div id="exam-delete-modal" class="hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+		<div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6">
+			<h3 class="text-xl font-bold text-slate-800">Confirmar acción</h3>
+			<p class="text-slate-600 mt-3">
+				¿Estás seguro de que desea eliminar el examen ocupacional de
+				<span id="delete-exam-name" class="font-semibold text-slate-800"></span>
+				(<span id="delete-exam-id" class="font-semibold text-slate-800"></span>)?
+				Esta acción no se puede deshacer.
+			</p>
+			<div class="mt-6 flex flex-col sm:flex-row sm:justify-end gap-3">
+				<button id="btn-cancel-delete-exam" class="bg-slate-500 text-white px-4 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Cancelar</button>
+				<button id="btn-confirm-delete-exam" class="bg-red-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Eliminar</button>
+			</div>
+		</div>
+	</div>
+
+	<div id="dotacion-delete-modal" class="hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+		<div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6">
+			<h3 class="text-xl font-bold text-slate-800">Confirmar acción</h3>
+			<p class="text-slate-600 mt-3">
+				¿Estás seguro de que desea eliminar el registro de dotación de
+				<span id="delete-dotacion-name" class="font-semibold text-slate-800"></span>
+				(<span id="delete-dotacion-id" class="font-semibold text-slate-800"></span>)?
+				Esta acción no se puede deshacer.
+			</p>
+			<div class="mt-6 flex flex-col sm:flex-row sm:justify-end gap-3">
+				<button id="btn-cancel-delete-dotacion" class="bg-slate-500 text-white px-4 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Cancelar</button>
+				<button id="btn-confirm-delete-dotacion" class="bg-red-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Eliminar</button>
+			</div>
+		</div>
+	</div>
+
+	<div id="workhome-delete-modal" class="hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+		<div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6">
+			<h3 class="text-xl font-bold text-slate-800">Confirmar acción</h3>
+			<p class="text-slate-600 mt-3">
+				¿Estás seguro de que desea eliminar la solicitud de trabajo en casa de
+				<span id="delete-workhome-name" class="font-semibold text-slate-800"></span>
+				(<span id="delete-workhome-id" class="font-semibold text-slate-800"></span>)?
+				Esta acción no se puede deshacer.
+			</p>
+			<div class="mt-6 flex flex-col sm:flex-row sm:justify-end gap-3">
+				<button id="btn-cancel-delete-workhome" class="bg-slate-500 text-white px-4 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Cancelar</button>
+				<button id="btn-confirm-delete-workhome" class="bg-red-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Eliminar</button>
+			</div>
+		</div>
+	</div>
+
+	<div id="user-delete-modal" class="hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+		<div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6">
+			<h3 class="text-xl font-bold text-slate-800">Confirmar acción</h3>
+			<p class="text-slate-600 mt-3">
+				¿Estás seguro de que desea eliminar al usuario
+				<span id="delete-user-name" class="font-semibold text-slate-800"></span>
+				(<span id="delete-user-email" class="font-semibold text-slate-800"></span>)?
+				Esta acción no se puede deshacer.
+			</p>
+			<div class="mt-6 flex flex-col sm:flex-row sm:justify-end gap-3">
+				<button id="btn-cancel-delete-user" class="bg-slate-500 text-white px-4 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Cancelar</button>
+				<button id="btn-confirm-delete-user" class="bg-red-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:opacity-95 transition">Eliminar</button>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		const loginForm = document.getElementById("login-form");
+		const viewLogin = document.getElementById("view-login");
+		const viewApp = document.getElementById("view-app");
+		const btnLogout = document.getElementById("btn-logout");
+		const sidebarItems = document.querySelectorAll(".sidebar-item");
+		const pageSections = document.querySelectorAll(".page-section");
+		const topTitle = document.getElementById("top-title");
+		const quickModuleSelect = document.getElementById("quick-module-select");
+		const lineChartCanvas = document.getElementById("home-kpi-line-chart");
+
+		const employeesListView = document.getElementById("employees-list-view");
+		const employeesFormView = document.getElementById("employees-form-view");
+		const employeesQuickSearch = document.getElementById("employees-quick-search");
+		const employeesAdvancedSearch = document.getElementById("employees-advanced-search");
+		const employeesFilterStatus = document.getElementById("employees-filter-status");
+		const employeesFilterCity = document.getElementById("employees-filter-city");
+		const btnToggleAdvancedSearch = document.getElementById("btn-toggle-advanced-search");
+		const btnApplyAdvancedSearch = document.getElementById("btn-apply-advanced-search");
+		const btnClearAdvancedSearch = document.getElementById("btn-clear-advanced-search");
+		const btnNewEmployee = document.getElementById("btn-new-employee");
+		const btnSaveEmployeeForm = document.getElementById("btn-save-employee-form");
+		const btnCancelEmployeeForm = document.getElementById("btn-cancel-employee-form");
+		const btnExportExcel = document.getElementById("btn-export-excel");
+		const btnExportPdf = document.getElementById("btn-export-pdf");
+		const employeeDeleteModal = document.getElementById("employee-delete-modal");
+		const deleteEmployeeName = document.getElementById("delete-employee-name");
+		const deleteEmployeeId = document.getElementById("delete-employee-id");
+		const btnCancelDeleteEmployee = document.getElementById("btn-cancel-delete-employee");
+		const btnConfirmDeleteEmployee = document.getElementById("btn-confirm-delete-employee");
+
+		const examsListView = document.getElementById("exams-list-view");
+		const examsFormView = document.getElementById("exams-form-view");
+		const examsQuickSearch = document.getElementById("exams-quick-search");
+		const examsAdvancedSearch = document.getElementById("exams-advanced-search");
+		const examsFilterStatus = document.getElementById("exams-filter-status");
+		const examsFilterType = document.getElementById("exams-filter-type");
+		const btnToggleExamsAdvancedSearch = document.getElementById("btn-toggle-exams-advanced-search");
+		const btnApplyExamsAdvancedSearch = document.getElementById("btn-apply-exams-advanced-search");
+		const btnClearExamsAdvancedSearch = document.getElementById("btn-clear-exams-advanced-search");
+		const btnNewExam = document.getElementById("btn-new-exam");
+		const btnSaveExamForm = document.getElementById("btn-save-exam-form");
+		const btnCancelExamForm = document.getElementById("btn-cancel-exam-form");
+		const btnExportExamsExcel = document.getElementById("btn-export-exams-excel");
+		const btnExportExamsPdf = document.getElementById("btn-export-exams-pdf");
+		const examDeleteModal = document.getElementById("exam-delete-modal");
+		const deleteExamName = document.getElementById("delete-exam-name");
+		const deleteExamId = document.getElementById("delete-exam-id");
+		const btnCancelDeleteExam = document.getElementById("btn-cancel-delete-exam");
+		const btnConfirmDeleteExam = document.getElementById("btn-confirm-delete-exam");
+
+		const dotacionListView = document.getElementById("dotacion-list-view");
+		const dotacionFormView = document.getElementById("dotacion-form-view");
+		const dotacionQuickSearch = document.getElementById("dotacion-quick-search");
+		const dotacionAdvancedSearch = document.getElementById("dotacion-advanced-search");
+		const dotacionFilterPrenda = document.getElementById("dotacion-filter-prenda");
+		const dotacionFilterTalla = document.getElementById("dotacion-filter-talla");
+		const btnToggleDotacionAdvancedSearch = document.getElementById("btn-toggle-dotacion-advanced-search");
+		const btnApplyDotacionAdvancedSearch = document.getElementById("btn-apply-dotacion-advanced-search");
+		const btnClearDotacionAdvancedSearch = document.getElementById("btn-clear-dotacion-advanced-search");
+		const btnNewDotacion = document.getElementById("btn-new-dotacion");
+		const btnSaveDotacionForm = document.getElementById("btn-save-dotacion-form");
+		const btnCancelDotacionForm = document.getElementById("btn-cancel-dotacion-form");
+		const btnExportDotacionExcel = document.getElementById("btn-export-dotacion-excel");
+		const btnExportDotacionPdf = document.getElementById("btn-export-dotacion-pdf");
+		const dotacionDeleteModal = document.getElementById("dotacion-delete-modal");
+		const deleteDotacionName = document.getElementById("delete-dotacion-name");
+		const deleteDotacionId = document.getElementById("delete-dotacion-id");
+		const btnCancelDeleteDotacion = document.getElementById("btn-cancel-delete-dotacion");
+		const btnConfirmDeleteDotacion = document.getElementById("btn-confirm-delete-dotacion");
+
+		const workhomeListView = document.getElementById("workhome-list-view");
+		const workhomeFormView = document.getElementById("workhome-form-view");
+		const workhomeQuickSearch = document.getElementById("workhome-quick-search");
+		const workhomeAdvancedSearch = document.getElementById("workhome-advanced-search");
+		const workhomeFilterMotivo = document.getElementById("workhome-filter-motivo");
+		const workhomeFilterEstado = document.getElementById("workhome-filter-estado");
+		const btnToggleWorkhomeAdvancedSearch = document.getElementById("btn-toggle-workhome-advanced-search");
+		const btnApplyWorkhomeAdvancedSearch = document.getElementById("btn-apply-workhome-advanced-search");
+		const btnClearWorkhomeAdvancedSearch = document.getElementById("btn-clear-workhome-advanced-search");
+		const btnNewWorkhome = document.getElementById("btn-new-workhome");
+		const btnSaveWorkhomeForm = document.getElementById("btn-save-workhome-form");
+		const btnCancelWorkhomeForm = document.getElementById("btn-cancel-workhome-form");
+		const btnExportWorkhomeExcel = document.getElementById("btn-export-workhome-excel");
+		const btnExportWorkhomePdf = document.getElementById("btn-export-workhome-pdf");
+		const workhomeDeleteModal = document.getElementById("workhome-delete-modal");
+		const deleteWorkhomeName = document.getElementById("delete-workhome-name");
+		const deleteWorkhomeId = document.getElementById("delete-workhome-id");
+		const btnCancelDeleteWorkhome = document.getElementById("btn-cancel-delete-workhome");
+		const btnConfirmDeleteWorkhome = document.getElementById("btn-confirm-delete-workhome");
+
+		const usersListView = document.getElementById("users-list-view");
+		const usersFormView = document.getElementById("users-form-view");
+		const usersQuickSearch = document.getElementById("users-quick-search");
+		const usersAdvancedSearch = document.getElementById("users-advanced-search");
+		const usersFilterStatus = document.getElementById("users-filter-status");
+		const btnToggleUsersAdvancedSearch = document.getElementById("btn-toggle-users-advanced-search");
+		const btnApplyUsersAdvancedSearch = document.getElementById("btn-apply-users-advanced-search");
+		const btnClearUsersAdvancedSearch = document.getElementById("btn-clear-users-advanced-search");
+		const btnNewUser = document.getElementById("btn-new-user");
+		const btnSaveUserForm = document.getElementById("btn-save-user-form");
+		const btnCancelUserForm = document.getElementById("btn-cancel-user-form");
+		const btnExportUserExcel = document.getElementById("btn-export-user-excel");
+		const btnExportUserPdf = document.getElementById("btn-export-user-pdf");
+		const userDeleteModal = document.getElementById("user-delete-modal");
+		const deleteUserName = document.getElementById("delete-user-name");
+		const deleteUserEmail = document.getElementById("delete-user-email");
+		const btnCancelDeleteUser = document.getElementById("btn-cancel-delete-user");
+		const btnConfirmDeleteUser = document.getElementById("btn-confirm-delete-user");
+
+		const pageTitles = {
+			dashboard: "Inicio",
+			empleados: "Empleados",
+			examenes: "Exámenes Ocupacionales",
+			dotacion: "Dotación",
+			"trabajo-casa": "Trabajo en Casa",
+			usuarios: "Usuarios"
+		};
+
+		let selectedEmployeeRowToDelete = null;
+		let selectedExamRowToDelete = null;
+		let selectedDotacionRowToDelete = null;
+		let selectedWorkhomeRowToDelete = null;
+		let selectedUserRowToDelete = null;
+
+		function drawHomeKpiChart() {
+			if (!lineChartCanvas || !lineChartCanvas.parentElement) {
+				return;
+			}
+
+			const dataSeries = [120, 75, 18, 10];
+			const labels = ["Empleados", "Dotación", "Exámenes", "T.Casa"];
+			const parentWidth = lineChartCanvas.parentElement.clientWidth;
+			const width = Math.max(320, parentWidth - 6);
+			const height = 260;
+			const dpr = window.devicePixelRatio || 1;
+
+			lineChartCanvas.width = width * dpr;
+			lineChartCanvas.height = height * dpr;
+			lineChartCanvas.style.height = `${height}px`;
+
+			const ctx = lineChartCanvas.getContext("2d");
+			if (!ctx) {
+				return;
+			}
+
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			ctx.clearRect(0, 0, width, height);
+
+			const padding = { top: 20, right: 20, bottom: 42, left: 42 };
+			const chartWidth = width - padding.left - padding.right;
+			const chartHeight = height - padding.top - padding.bottom;
+			const maxValue = Math.max(...dataSeries) * 1.15;
+
+			ctx.strokeStyle = "#cbd5e1";
+			ctx.lineWidth = 1;
+			for (let i = 0; i <= 4; i += 1) {
+				const y = padding.top + (chartHeight / 4) * i;
+				ctx.beginPath();
+				ctx.moveTo(padding.left, y);
+				ctx.lineTo(width - padding.right, y);
+				ctx.stroke();
+			}
+
+			const points = dataSeries.map((value, index) => {
+				const x = padding.left + (chartWidth / (dataSeries.length - 1)) * index;
+				const y = padding.top + chartHeight - (value / maxValue) * chartHeight;
+				return { x, y };
+			});
+
+			const gradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartHeight);
+			gradient.addColorStop(0, "rgba(43, 91, 158, 0.28)");
+			gradient.addColorStop(1, "rgba(43, 91, 158, 0.03)");
+
+			ctx.beginPath();
+			ctx.moveTo(points[0].x, points[0].y);
+			points.forEach((point) => {
+				ctx.lineTo(point.x, point.y);
+			});
+			ctx.lineTo(points[points.length - 1].x, padding.top + chartHeight);
+			ctx.lineTo(points[0].x, padding.top + chartHeight);
+			ctx.closePath();
+			ctx.fillStyle = gradient;
+			ctx.fill();
+
+			ctx.beginPath();
+			ctx.moveTo(points[0].x, points[0].y);
+			points.forEach((point) => {
+				ctx.lineTo(point.x, point.y);
+			});
+			ctx.strokeStyle = "#2B5B9E";
+			ctx.lineWidth = 3;
+			ctx.stroke();
+
+			points.forEach((point, index) => {
+				ctx.beginPath();
+				ctx.arc(point.x, point.y, 4.5, 0, Math.PI * 2);
+				ctx.fillStyle = "#2B5B9E";
+				ctx.fill();
+
+				ctx.font = "12px Inter";
+				ctx.fillStyle = "#64748b";
+				ctx.textAlign = "center";
+				ctx.fillText(labels[index], point.x, height - 16);
+			});
+		}
+
+		function showEmployeesList() {
+			if (!employeesListView || !employeesFormView) {
+				return;
+			}
+
+			employeesFormView.classList.add("hidden");
+			employeesListView.classList.remove("hidden");
+		}
+
+		function showEmployeesForm() {
+			if (!employeesListView || !employeesFormView) {
+				return;
+			}
+
+			employeesListView.classList.add("hidden");
+			employeesFormView.classList.remove("hidden");
+		}
+
+		function getEmployeeRows() {
+			const tableBody = document.getElementById("employees-table-body");
+			if (!tableBody) {
+				return [];
+			}
+
+			return Array.from(tableBody.querySelectorAll("tr"));
+		}
+
+		function applyEmployeesFilter() {
+			const query = (employeesQuickSearch?.value || "").trim().toLowerCase();
+			const selectedStatus = employeesFilterStatus?.value || "";
+			const selectedCity = employeesFilterCity?.value || "";
+
+			getEmployeeRows().forEach((row) => {
+				const rowText = row.textContent.toLowerCase();
+				const rowStatus = row.dataset.status || "";
+				const rowCity = row.dataset.city || "";
+
+				const matchesQuery = query === "" || rowText.includes(query);
+				const matchesStatus = selectedStatus === "" || rowStatus === selectedStatus;
+				const matchesCity = selectedCity === "" || rowCity === selectedCity;
+
+				row.classList.toggle("hidden", !(matchesQuery && matchesStatus && matchesCity));
+			});
+		}
+
+		function clearEmployeesFilters() {
+			if (employeesQuickSearch) {
+				employeesQuickSearch.value = "";
+			}
+
+			if (employeesFilterStatus) {
+				employeesFilterStatus.value = "";
+			}
+
+			if (employeesFilterCity) {
+				employeesFilterCity.value = "";
+			}
+
+			applyEmployeesFilter();
+		}
+
+		function openEmployeeDeleteModal(employeeName, employeeId, employeeRow) {
+			if (!employeeDeleteModal || !deleteEmployeeName || !deleteEmployeeId) {
+				return;
+			}
+
+			deleteEmployeeName.textContent = employeeName;
+			deleteEmployeeId.textContent = employeeId;
+			selectedEmployeeRowToDelete = employeeRow;
+
+			employeeDeleteModal.classList.remove("hidden");
+			employeeDeleteModal.classList.add("flex");
+		}
+
+		function closeEmployeeDeleteModal() {
+			if (!employeeDeleteModal) {
+				return;
+			}
+
+			employeeDeleteModal.classList.remove("flex");
+			employeeDeleteModal.classList.add("hidden");
+			selectedEmployeeRowToDelete = null;
+		}
+
+		function showExamsList() {
+			if (!examsListView || !examsFormView) {
+				return;
+			}
+
+			examsFormView.classList.add("hidden");
+			examsListView.classList.remove("hidden");
+		}
+
+		function showExamsForm() {
+			if (!examsListView || !examsFormView) {
+				return;
+			}
+
+			examsListView.classList.add("hidden");
+			examsFormView.classList.remove("hidden");
+		}
+
+		function getExamRows() {
+			const tableBody = document.getElementById("exams-table-body");
+			if (!tableBody) {
+				return [];
+			}
+
+			return Array.from(tableBody.querySelectorAll("tr"));
+		}
+
+		function applyExamsFilter() {
+			const query = (examsQuickSearch?.value || "").trim().toLowerCase();
+			const selectedStatus = examsFilterStatus?.value || "";
+			const selectedType = examsFilterType?.value || "";
+
+			getExamRows().forEach((row) => {
+				const rowText = row.textContent.toLowerCase();
+				const rowStatus = row.dataset.status || "";
+				const rowType = row.dataset.type || "";
+
+				const matchesQuery = query === "" || rowText.includes(query);
+				const matchesStatus = selectedStatus === "" || rowStatus === selectedStatus;
+				const matchesType = selectedType === "" || rowType === selectedType;
+
+				row.classList.toggle("hidden", !(matchesQuery && matchesStatus && matchesType));
+			});
+		}
+
+		function clearExamsFilters() {
+			if (examsQuickSearch) {
+				examsQuickSearch.value = "";
+			}
+
+			if (examsFilterStatus) {
+				examsFilterStatus.value = "";
+			}
+
+			if (examsFilterType) {
+				examsFilterType.value = "";
+			}
+
+			applyExamsFilter();
+		}
+
+		function openExamDeleteModal(examName, examId, examRow) {
+			if (!examDeleteModal || !deleteExamName || !deleteExamId) {
+				return;
+			}
+
+			deleteExamName.textContent = examName;
+			deleteExamId.textContent = examId;
+			selectedExamRowToDelete = examRow;
+
+			examDeleteModal.classList.remove("hidden");
+			examDeleteModal.classList.add("flex");
+		}
+
+		function closeExamDeleteModal() {
+			if (!examDeleteModal) {
+				return;
+			}
+
+			examDeleteModal.classList.remove("flex");
+			examDeleteModal.classList.add("hidden");
+			selectedExamRowToDelete = null;
+		}
+
+		function showDotacionList() {
+			if (!dotacionListView || !dotacionFormView) {
+				return;
+			}
+
+			dotacionFormView.classList.add("hidden");
+			dotacionListView.classList.remove("hidden");
+		}
+
+		function showDotacionForm() {
+			if (!dotacionListView || !dotacionFormView) {
+				return;
+			}
+
+			dotacionListView.classList.add("hidden");
+			dotacionFormView.classList.remove("hidden");
+		}
+
+		function getDotacionRows() {
+			const tableBody = document.getElementById("dotacion-table-body");
+			if (!tableBody) {
+				return [];
+			}
+
+			return Array.from(tableBody.querySelectorAll("tr"));
+		}
+
+		function applyDotacionFilter() {
+			const query = (dotacionQuickSearch?.value || "").trim().toLowerCase();
+			const selectedPrenda = dotacionFilterPrenda?.value || "";
+			const selectedTalla = dotacionFilterTalla?.value || "";
+
+			getDotacionRows().forEach((row) => {
+				const rowText = row.textContent.toLowerCase();
+				const rowPrenda = row.dataset.prenda || "";
+				const rowTalla = row.dataset.talla || "";
+
+				const matchesQuery = query === "" || rowText.includes(query);
+				const matchesPrenda = selectedPrenda === "" || rowPrenda === selectedPrenda;
+				const matchesTalla = selectedTalla === "" || rowTalla === selectedTalla;
+
+				row.classList.toggle("hidden", !(matchesQuery && matchesPrenda && matchesTalla));
+			});
+		}
+
+		function clearDotacionFilters() {
+			if (dotacionQuickSearch) {
+				dotacionQuickSearch.value = "";
+			}
+
+			if (dotacionFilterPrenda) {
+				dotacionFilterPrenda.value = "";
+			}
+
+			if (dotacionFilterTalla) {
+				dotacionFilterTalla.value = "";
+			}
+
+			applyDotacionFilter();
+		}
+
+		function openDotacionDeleteModal(dotacionName, dotacionId, dotacionRow) {
+			if (!dotacionDeleteModal || !deleteDotacionName || !deleteDotacionId) {
+				return;
+			}
+
+			deleteDotacionName.textContent = dotacionName;
+			deleteDotacionId.textContent = dotacionId;
+			selectedDotacionRowToDelete = dotacionRow;
+
+			dotacionDeleteModal.classList.remove("hidden");
+			dotacionDeleteModal.classList.add("flex");
+		}
+
+		function closeDotacionDeleteModal() {
+			if (!dotacionDeleteModal) {
+				return;
+			}
+
+			dotacionDeleteModal.classList.remove("flex");
+			dotacionDeleteModal.classList.add("hidden");
+			selectedDotacionRowToDelete = null;
+		}
+
+		function showWorkhomeList() {
+			if (!workhomeListView || !workhomeFormView) {
+				return;
+			}
+
+			workhomeFormView.classList.add("hidden");
+			workhomeListView.classList.remove("hidden");
+		}
+
+		function showWorkhomeForm() {
+			if (!workhomeListView || !workhomeFormView) {
+				return;
+			}
+
+			workhomeListView.classList.add("hidden");
+			workhomeFormView.classList.remove("hidden");
+		}
+
+		function getWorkhomeRows() {
+			const tableBody = document.getElementById("workhome-table-body");
+			if (!tableBody) {
+				return [];
+			}
+
+			return Array.from(tableBody.querySelectorAll("tr"));
+		}
+
+		function applyWorkhomeFilter() {
+			const query = (workhomeQuickSearch?.value || "").trim().toLowerCase();
+			const selectedMotivo = workhomeFilterMotivo?.value || "";
+			const selectedEstado = workhomeFilterEstado?.value || "";
+
+			getWorkhomeRows().forEach((row) => {
+				const rowText = row.textContent.toLowerCase();
+				const rowMotivo = row.dataset.motivo || "";
+				const rowEstado = row.dataset.estado || "";
+
+				const matchesQuery = query === "" || rowText.includes(query);
+				const matchesMotivo = selectedMotivo === "" || rowMotivo === selectedMotivo;
+				const matchesEstado = selectedEstado === "" || rowEstado === selectedEstado;
+
+				row.classList.toggle("hidden", !(matchesQuery && matchesMotivo && matchesEstado));
+			});
+		}
+
+		function clearWorkhomeFilters() {
+			if (workhomeQuickSearch) {
+				workhomeQuickSearch.value = "";
+			}
+
+			if (workhomeFilterMotivo) {
+				workhomeFilterMotivo.value = "";
+			}
+
+			if (workhomeFilterEstado) {
+				workhomeFilterEstado.value = "";
+			}
+
+			applyWorkhomeFilter();
+		}
+
+		function openWorkhomeDeleteModal(workhomeName, workhomeId, workhomeRow) {
+			if (!workhomeDeleteModal || !deleteWorkhomeName || !deleteWorkhomeId) {
+				return;
+			}
+
+			deleteWorkhomeName.textContent = workhomeName;
+			deleteWorkhomeId.textContent = workhomeId;
+			selectedWorkhomeRowToDelete = workhomeRow;
+
+			workhomeDeleteModal.classList.remove("hidden");
+			workhomeDeleteModal.classList.add("flex");
+		}
+
+		function closeWorkhomeDeleteModal() {
+			if (!workhomeDeleteModal) {
+				return;
+			}
+
+			workhomeDeleteModal.classList.remove("flex");
+			workhomeDeleteModal.classList.add("hidden");
+			selectedWorkhomeRowToDelete = null;
+		}
+
+		function showUsersList() {
+			if (!usersListView || !usersFormView) {
+				return;
+			}
+
+			usersFormView.classList.add("hidden");
+			usersListView.classList.remove("hidden");
+		}
+
+		function showUsersForm() {
+			if (!usersListView || !usersFormView) {
+				return;
+			}
+
+			usersListView.classList.add("hidden");
+			usersFormView.classList.remove("hidden");
+		}
+
+		function getUserRows() {
+			const tableBody = document.getElementById("users-table-body");
+			if (!tableBody) {
+				return [];
+			}
+
+			return Array.from(tableBody.querySelectorAll("tr"));
+		}
+
+		function applyUsersFilter() {
+			const query = (usersQuickSearch?.value || "").trim().toLowerCase();
+			const selectedStatus = usersFilterStatus?.value || "";
+
+			getUserRows().forEach((row) => {
+				const rowText = row.textContent.toLowerCase();
+				const rowStatus = row.dataset.status || "";
+
+				const matchesQuery = query === "" || rowText.includes(query);
+				const matchesStatus = selectedStatus === "" || rowStatus === selectedStatus;
+
+				row.classList.toggle("hidden", !(matchesQuery && matchesStatus));
+			});
+		}
+
+		function clearUsersFilters() {
+			if (usersQuickSearch) {
+				usersQuickSearch.value = "";
+			}
+
+			if (usersFilterStatus) {
+				usersFilterStatus.value = "";
+			}
+
+			applyUsersFilter();
+		}
+
+		function openUserDeleteModal(userName, userEmail, userRow) {
+			if (!userDeleteModal || !deleteUserName || !deleteUserEmail) {
+				return;
+			}
+
+			deleteUserName.textContent = userName;
+			deleteUserEmail.textContent = userEmail;
+			selectedUserRowToDelete = userRow;
+
+			userDeleteModal.classList.remove("hidden");
+			userDeleteModal.classList.add("flex");
+		}
+
+		function closeUserDeleteModal() {
+			if (!userDeleteModal) {
+				return;
+			}
+
+			userDeleteModal.classList.remove("flex");
+			userDeleteModal.classList.add("hidden");
+			selectedUserRowToDelete = null;
+		}
+
+		function simulateExport(format) {
+			window.alert(`Exportación simulada en formato ${format}.`);
+		}
+
+		function showPage(page) {
+			pageSections.forEach((section) => {
+				section.classList.add("hidden");
+			});
+
+			const currentSection = document.getElementById(`page-${page}`);
+			if (currentSection) {
+				currentSection.classList.remove("hidden");
+				currentSection.classList.remove("fade-in");
+				void currentSection.offsetWidth;
+				currentSection.classList.add("fade-in");
+			}
+
+			sidebarItems.forEach((item) => {
+				item.classList.remove("active");
+			});
+
+			const activeItem = document.querySelector(`.sidebar-item[data-page="${page}"]`);
+			if (activeItem) {
+				activeItem.classList.add("active");
+			}
+
+			topTitle.textContent = pageTitles[page] || "Panel";
+
+			if (page === "dashboard") {
+				drawHomeKpiChart();
+			}
+
+			if (page === "empleados") {
+				showEmployeesList();
+				applyEmployeesFilter();
+			}
+
+			if (page === "examenes") {
+				showExamsList();
+				applyExamsFilter();
+			}
+
+			if (page === "dotacion") {
+				showDotacionList();
+				applyDotacionFilter();
+			}
+
+			if (page === "trabajo-casa") {
+				showWorkhomeList();
+				applyWorkhomeFilter();
+			}
+
+			if (page === "usuarios") {
+				showUsersList();
+				applyUsersFilter();
+			}
+
+			if (quickModuleSelect && quickModuleSelect.querySelector(`option[value="${page}"]`)) {
+				quickModuleSelect.value = page;
+			}
+		}
+
+		function navigateFromQuickSelect() {
+			if (!quickModuleSelect) {
+				return;
+			}
+
+			const selectedModule = quickModuleSelect.value;
+			if (selectedModule) {
+				showPage(selectedModule);
+			}
+		}
+
+		loginForm.addEventListener("submit", function (event) {
+			event.preventDefault();
+			viewLogin.classList.add("hidden");
+			viewApp.classList.remove("hidden");
+			showPage("dashboard");
+		});
+
+		sidebarItems.forEach((item) => {
+			item.addEventListener("click", function () {
+				const page = this.dataset.page;
+				showPage(page);
+			});
+		});
+
+		if (quickModuleSelect) {
+			quickModuleSelect.addEventListener("change", navigateFromQuickSelect);
+		}
+
+		if (btnNewEmployee) {
+			btnNewEmployee.addEventListener("click", showEmployeesForm);
+		}
+
+		if (btnSaveEmployeeForm) {
+			btnSaveEmployeeForm.addEventListener("click", showEmployeesList);
+		}
+
+		if (btnCancelEmployeeForm) {
+			btnCancelEmployeeForm.addEventListener("click", showEmployeesList);
+		}
+
+		if (employeesQuickSearch) {
+			employeesQuickSearch.addEventListener("input", applyEmployeesFilter);
+		}
+
+		if (btnToggleAdvancedSearch && employeesAdvancedSearch) {
+			btnToggleAdvancedSearch.addEventListener("click", function () {
+				employeesAdvancedSearch.classList.toggle("hidden");
+			});
+		}
+
+		if (btnApplyAdvancedSearch) {
+			btnApplyAdvancedSearch.addEventListener("click", applyEmployeesFilter);
+		}
+
+		if (btnClearAdvancedSearch) {
+			btnClearAdvancedSearch.addEventListener("click", clearEmployeesFilters);
+		}
+
+		if (btnExportExcel) {
+			btnExportExcel.addEventListener("click", function () {
+				simulateExport("Excel de Empleados");
+			});
+		}
+
+		if (btnExportPdf) {
+			btnExportPdf.addEventListener("click", function () {
+				simulateExport("PDF de Empleados");
+			});
+		}
+
+		if (btnNewExam) {
+			btnNewExam.addEventListener("click", showExamsForm);
+		}
+
+		if (btnSaveExamForm) {
+			btnSaveExamForm.addEventListener("click", showExamsList);
+		}
+
+		if (btnCancelExamForm) {
+			btnCancelExamForm.addEventListener("click", showExamsList);
+		}
+
+		if (examsQuickSearch) {
+			examsQuickSearch.addEventListener("input", applyExamsFilter);
+		}
+
+		if (btnToggleExamsAdvancedSearch && examsAdvancedSearch) {
+			btnToggleExamsAdvancedSearch.addEventListener("click", function () {
+				examsAdvancedSearch.classList.toggle("hidden");
+			});
+		}
+
+		if (btnApplyExamsAdvancedSearch) {
+			btnApplyExamsAdvancedSearch.addEventListener("click", applyExamsFilter);
+		}
+
+		if (btnClearExamsAdvancedSearch) {
+			btnClearExamsAdvancedSearch.addEventListener("click", clearExamsFilters);
+		}
+
+		if (btnExportExamsExcel) {
+			btnExportExamsExcel.addEventListener("click", function () {
+				simulateExport("Excel de Exámenes Ocupacionales");
+			});
+		}
+
+		if (btnExportExamsPdf) {
+			btnExportExamsPdf.addEventListener("click", function () {
+				simulateExport("PDF de Exámenes Ocupacionales");
+			});
+		}
+
+		if (btnNewDotacion) {
+			btnNewDotacion.addEventListener("click", showDotacionForm);
+		}
+
+		if (btnSaveDotacionForm) {
+			btnSaveDotacionForm.addEventListener("click", showDotacionList);
+		}
+
+		if (btnCancelDotacionForm) {
+			btnCancelDotacionForm.addEventListener("click", showDotacionList);
+		}
+
+		if (dotacionQuickSearch) {
+			dotacionQuickSearch.addEventListener("input", applyDotacionFilter);
+		}
+
+		if (btnToggleDotacionAdvancedSearch && dotacionAdvancedSearch) {
+			btnToggleDotacionAdvancedSearch.addEventListener("click", function () {
+				dotacionAdvancedSearch.classList.toggle("hidden");
+			});
+		}
+
+		if (btnApplyDotacionAdvancedSearch) {
+			btnApplyDotacionAdvancedSearch.addEventListener("click", applyDotacionFilter);
+		}
+
+		if (btnClearDotacionAdvancedSearch) {
+			btnClearDotacionAdvancedSearch.addEventListener("click", clearDotacionFilters);
+		}
+
+		if (btnExportDotacionExcel) {
+			btnExportDotacionExcel.addEventListener("click", function () {
+				simulateExport("Excel de Dotación");
+			});
+		}
+
+		if (btnExportDotacionPdf) {
+			btnExportDotacionPdf.addEventListener("click", function () {
+				simulateExport("PDF de Dotación");
+			});
+		}
+
+		if (btnNewWorkhome) {
+			btnNewWorkhome.addEventListener("click", showWorkhomeForm);
+		}
+
+		if (btnSaveWorkhomeForm) {
+			btnSaveWorkhomeForm.addEventListener("click", showWorkhomeList);
+		}
+
+		if (btnCancelWorkhomeForm) {
+			btnCancelWorkhomeForm.addEventListener("click", showWorkhomeList);
+		}
+
+		if (workhomeQuickSearch) {
+			workhomeQuickSearch.addEventListener("input", applyWorkhomeFilter);
+		}
+
+		if (btnToggleWorkhomeAdvancedSearch && workhomeAdvancedSearch) {
+			btnToggleWorkhomeAdvancedSearch.addEventListener("click", function () {
+				workhomeAdvancedSearch.classList.toggle("hidden");
+			});
+		}
+
+		if (btnApplyWorkhomeAdvancedSearch) {
+			btnApplyWorkhomeAdvancedSearch.addEventListener("click", applyWorkhomeFilter);
+		}
+
+		if (btnClearWorkhomeAdvancedSearch) {
+			btnClearWorkhomeAdvancedSearch.addEventListener("click", clearWorkhomeFilters);
+		}
+
+		if (btnExportWorkhomeExcel) {
+			btnExportWorkhomeExcel.addEventListener("click", function () {
+				simulateExport("Excel de Trabajo en Casa");
+			});
+		}
+
+		if (btnExportWorkhomePdf) {
+			btnExportWorkhomePdf.addEventListener("click", function () {
+				simulateExport("PDF de Trabajo en Casa");
+			});
+		}
+
+		if (btnNewUser) {
+			btnNewUser.addEventListener("click", showUsersForm);
+		}
+
+		if (btnSaveUserForm) {
+			btnSaveUserForm.addEventListener("click", showUsersList);
+		}
+
+		if (btnCancelUserForm) {
+			btnCancelUserForm.addEventListener("click", showUsersList);
+		}
+
+		if (usersQuickSearch) {
+			usersQuickSearch.addEventListener("input", applyUsersFilter);
+		}
+
+		if (btnToggleUsersAdvancedSearch && usersAdvancedSearch) {
+			btnToggleUsersAdvancedSearch.addEventListener("click", function () {
+				usersAdvancedSearch.classList.toggle("hidden");
+			});
+		}
+
+		if (btnApplyUsersAdvancedSearch) {
+			btnApplyUsersAdvancedSearch.addEventListener("click", applyUsersFilter);
+		}
+
+		if (btnClearUsersAdvancedSearch) {
+			btnClearUsersAdvancedSearch.addEventListener("click", clearUsersFilters);
+		}
+
+		if (btnExportUserExcel) {
+			btnExportUserExcel.addEventListener("click", function () {
+				simulateExport("Excel de Usuarios");
+			});
+		}
+
+		if (btnExportUserPdf) {
+			btnExportUserPdf.addEventListener("click", function () {
+				simulateExport("PDF de Usuarios");
+			});
+		}
+
+		document.addEventListener("click", function (event) {
+			const editEmployeeButton = event.target.closest(".employee-edit-btn");
+			if (editEmployeeButton) {
+				showEmployeesForm();
+			}
+
+			const deleteEmployeeButton = event.target.closest(".employee-delete-btn");
+			if (deleteEmployeeButton) {
+				const employeeName = deleteEmployeeButton.dataset.employeeName || "Empleado";
+				const employeeId = deleteEmployeeButton.dataset.employeeId || "N/A";
+				const employeeRow = deleteEmployeeButton.closest("tr");
+				openEmployeeDeleteModal(employeeName, employeeId, employeeRow);
+			}
+
+			const editExamButton = event.target.closest(".exam-edit-btn");
+			if (editExamButton) {
+				showExamsForm();
+			}
+
+			const deleteExamButton = event.target.closest(".exam-delete-btn");
+			if (deleteExamButton) {
+				const examName = deleteExamButton.dataset.examName || "Empleado";
+				const examId = deleteExamButton.dataset.examId || "N/A";
+				const examRow = deleteExamButton.closest("tr");
+				openExamDeleteModal(examName, examId, examRow);
+			}
+
+			const editDotacionButton = event.target.closest(".dotacion-edit-btn");
+			if (editDotacionButton) {
+				showDotacionForm();
+			}
+
+			const deleteDotacionButton = event.target.closest(".dotacion-delete-btn");
+			if (deleteDotacionButton) {
+				const dotacionName = deleteDotacionButton.dataset.dotacionName || "Empleado";
+				const dotacionId = deleteDotacionButton.dataset.dotacionId || "N/A";
+				const dotacionRow = deleteDotacionButton.closest("tr");
+				openDotacionDeleteModal(dotacionName, dotacionId, dotacionRow);
+			}
+
+			const editWorkhomeButton = event.target.closest(".workhome-edit-btn");
+			if (editWorkhomeButton) {
+				showWorkhomeForm();
+			}
+
+			const deleteWorkhomeButton = event.target.closest(".workhome-delete-btn");
+			if (deleteWorkhomeButton) {
+				const workhomeName = deleteWorkhomeButton.dataset.workhomeName || "Empleado";
+				const workhomeId = deleteWorkhomeButton.dataset.workhomeId || "N/A";
+				const workhomeRow = deleteWorkhomeButton.closest("tr");
+				openWorkhomeDeleteModal(workhomeName, workhomeId, workhomeRow);
+			}
+
+			const editUserButton = event.target.closest(".user-edit-btn");
+			if (editUserButton) {
+				showUsersForm();
+			}
+
+			const deleteUserButton = event.target.closest(".user-delete-btn");
+			if (deleteUserButton) {
+				const userName = deleteUserButton.dataset.userName || "Usuario";
+				const userEmail = deleteUserButton.dataset.userEmail || "N/A";
+				const userRow = deleteUserButton.closest("tr");
+				openUserDeleteModal(userName, userEmail, userRow);
+			}
+		});
+
+		if (btnCancelDeleteEmployee) {
+			btnCancelDeleteEmployee.addEventListener("click", closeEmployeeDeleteModal);
+		}
+
+		if (btnConfirmDeleteEmployee) {
+			btnConfirmDeleteEmployee.addEventListener("click", function () {
+				if (selectedEmployeeRowToDelete) {
+					selectedEmployeeRowToDelete.remove();
+					applyEmployeesFilter();
+				}
+
+				closeEmployeeDeleteModal();
+			});
+		}
+
+		if (btnCancelDeleteExam) {
+			btnCancelDeleteExam.addEventListener("click", closeExamDeleteModal);
+		}
+
+		if (btnConfirmDeleteExam) {
+			btnConfirmDeleteExam.addEventListener("click", function () {
+				if (selectedExamRowToDelete) {
+					selectedExamRowToDelete.remove();
+					applyExamsFilter();
+				}
+
+				closeExamDeleteModal();
+			});
+		}
+
+		if (btnCancelDeleteDotacion) {
+			btnCancelDeleteDotacion.addEventListener("click", closeDotacionDeleteModal);
+		}
+
+		if (btnConfirmDeleteDotacion) {
+			btnConfirmDeleteDotacion.addEventListener("click", function () {
+				if (selectedDotacionRowToDelete) {
+					selectedDotacionRowToDelete.remove();
+					applyDotacionFilter();
+				}
+
+				closeDotacionDeleteModal();
+			});
+		}
+
+		if (btnCancelDeleteWorkhome) {
+			btnCancelDeleteWorkhome.addEventListener("click", closeWorkhomeDeleteModal);
+		}
+
+		if (btnConfirmDeleteWorkhome) {
+			btnConfirmDeleteWorkhome.addEventListener("click", function () {
+				if (selectedWorkhomeRowToDelete) {
+					selectedWorkhomeRowToDelete.remove();
+					applyWorkhomeFilter();
+				}
+
+				closeWorkhomeDeleteModal();
+			});
+		}
+
+		if (btnCancelDeleteUser) {
+			btnCancelDeleteUser.addEventListener("click", closeUserDeleteModal);
+		}
+
+		if (btnConfirmDeleteUser) {
+			btnConfirmDeleteUser.addEventListener("click", function () {
+				if (selectedUserRowToDelete) {
+					selectedUserRowToDelete.remove();
+					applyUsersFilter();
+				}
+
+				closeUserDeleteModal();
+			});
+		}
+
+		if (employeeDeleteModal) {
+			employeeDeleteModal.addEventListener("click", function (event) {
+				if (event.target === employeeDeleteModal) {
+					closeEmployeeDeleteModal();
+				}
+			});
+		}
+
+		if (examDeleteModal) {
+			examDeleteModal.addEventListener("click", function (event) {
+				if (event.target === examDeleteModal) {
+					closeExamDeleteModal();
+				}
+			});
+		}
+
+		if (dotacionDeleteModal) {
+			dotacionDeleteModal.addEventListener("click", function (event) {
+				if (event.target === dotacionDeleteModal) {
+					closeDotacionDeleteModal();
+				}
+			});
+		}
+
+		if (workhomeDeleteModal) {
+			workhomeDeleteModal.addEventListener("click", function (event) {
+				if (event.target === workhomeDeleteModal) {
+					closeWorkhomeDeleteModal();
+				}
+			});
+		}
+
+		if (userDeleteModal) {
+			userDeleteModal.addEventListener("click", function (event) {
+				if (event.target === userDeleteModal) {
+					closeUserDeleteModal();
+				}
+			});
+		}
+
+		btnLogout.addEventListener("click", function () {
+			viewApp.classList.add("hidden");
+			viewLogin.classList.remove("hidden");
+			loginForm.reset();
+			closeEmployeeDeleteModal();
+			closeExamDeleteModal();
+			closeDotacionDeleteModal();
+			closeWorkhomeDeleteModal();
+			closeUserDeleteModal();
+			showEmployeesList();
+			showExamsList();
+			showDotacionList();
+			showWorkhomeList();
+			showUsersList();
+
+			if (quickModuleSelect) {
+				quickModuleSelect.value = "";
+			}
+		});
+
+		window.addEventListener("resize", function () {
+			if (!viewApp.classList.contains("hidden") && !document.getElementById("page-dashboard").classList.contains("hidden")) {
+				drawHomeKpiChart();
+			}
+		});
+	</script>
+</body>
+</html>
